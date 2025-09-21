@@ -1,4 +1,4 @@
-from langchain.schema.runnable import RunnableLambda, RunnableMap
+from langchain.schema.runnable import RunnableLambda, RunnableParallel
 
 # Step 1: double the number
 Double = RunnableLambda(lambda x: x * 2)
@@ -10,9 +10,9 @@ Square = RunnableLambda(lambda x: x * x)
 Increment = RunnableLambda(lambda x: x + 1)
 
 # Run all three in parallel
-ParallelStep = RunnableMap({"double": Double, "square": Square, "increment": Increment})
+ParallelStep = RunnableParallel([Double, Square, Increment])
 
 # Run it
 print(ParallelStep.invoke(3))
 # Output:
-# {'double': 6, 'square': 9, 'increment': 4}
+# [6, 9, 4]
